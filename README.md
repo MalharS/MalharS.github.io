@@ -1,30 +1,28 @@
 # malhars.github.io
 
-Portfolio of Malhar Sonaniskar: plain HTML + CSS, no build step, hosted on GitHub Pages.
-Live at **https://malhars.github.io**
+Portfolio of Malhar Sonaniskar, Mechanical Design Engineer. Live at **https://malhars.github.io**
 
-## How it deploys
-
-Every change pushed to `main` runs `.github/workflows/deploy.yml`, which:
-
-1. downloads any missing images and PDFs from the old Wix site (`fetch_assets.py`) and commits them to `images/` and `files/`;
-2. publishes the site to GitHub Pages.
-
-To edit text, open a file on github.com, click the pencil icon, change it and commit. The site updates in about a minute.
+The site is generated with Python. Content lives in plain Python data files, and
+`build.py` turns it into static web pages (HTML) styled by one CSS file. No JavaScript.
+Built with help from Claude.
 
 ## Files
 
 | File | What it is |
 |---|---|
-| `index.html` | About: intro, selected results, latest paper, education, outreach |
-| `analysis.html` | All 18 simulation projects, filterable by Structural / Heat transfer / CFD |
-| `cad.html` | SolidWorks gallery |
-| `publications.html` | SPIE papers and writing samples |
-| `404.html` | Page-not-found page |
-| `style.css`, `site.js` | Shared styling, image viewer and filters |
-| `sitemap.xml`, `robots.txt` | Help Google index the site |
-| `fetch_assets.py` | Downloads the images and PDFs from the Wix site |
+| `content.py` | Contact details, profile links, publications, writing samples, CAD models, outreach |
+| `analyses.py` | All simulation projects: problem, setup, key result and images for each |
+| `build.py` | Generates the website into `_site/` |
+| `fetch_assets.py` | Downloads any missing images/PDFs (originally hosted on Wix) |
+| `style.css` | Page styling |
+| `images/`, `files/` | Result images, CAD renders, PDFs |
+| `.github/workflows/deploy.yml` | Runs the two scripts above on every push and publishes to GitHub Pages |
 
-## Google
+## Updating the site
 
-Add `https://malhars.github.io` in Google Search Console and submit `/sitemap.xml`.
+1. Edit `content.py` or `analyses.py` (on github.com: open the file, pencil icon, commit).
+   To add a project, copy an existing `dict(...)` entry in `analyses.py` and change it.
+2. New images go in `images/`; reference them as `("file_name_without_extension", "jpg", "Caption")`.
+3. The site rebuilds and goes live about a minute after the commit.
+
+To preview locally: `python3 build.py`, then open `_site/index.html`.

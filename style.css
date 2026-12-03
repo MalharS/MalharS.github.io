@@ -68,19 +68,27 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--link);outline-offse
 .filters{position:sticky;top:68px;z-index:15;background:rgb(255 255 255/.96);border-bottom:1px solid var(--line)}
 .filters .wrap{display:flex;gap:8px;padding-block:12px}
 @media(max-width:700px){.filters{top:0}}
-.chip{flex:none;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border:1px solid var(--line);border-radius:999px;background:#fff;color:var(--ink);font:600 16px "Source Sans 3",sans-serif;cursor:pointer}
+.chip{flex:none;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border:1px solid var(--line);border-radius:999px;background:#fff;color:var(--ink);font-weight:600;text-decoration:none}
 .chip b{font-weight:600;color:var(--mute)}
-.chip[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}
-.chip[aria-pressed=true] b{color:#c9ced6}
+.chip:hover{border-color:var(--link)}
+.ft{position:absolute;top:0}
+/* filters without JavaScript: the chip links target #structural / #thermal / #fluids */
+.chip.all,main:has(#structural:target) .chip[href="#structural"],main:has(#thermal:target) .chip[href="#thermal"],main:has(#fluids:target) .chip[href="#fluids"]{background:var(--ink);border-color:var(--ink);color:#fff}
+main:has(.ft:target) .chip.all{background:#fff;border-color:var(--line);color:var(--ink)}
+.chip.all b,main:has(#structural:target) .chip[href="#structural"] b,main:has(#thermal:target) .chip[href="#thermal"] b,main:has(#fluids:target) .chip[href="#fluids"] b{color:#c9ced6}
+main:has(.ft:target) .chip.all b{color:var(--mute)}
+main:has(#structural:target) .an:not([data-cats~="structural"]),main:has(#thermal:target) .an:not([data-cats~="thermal"]),main:has(#fluids:target) .an:not([data-cats~="fluids"]){display:none}
 .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
 @media(max-width:860px){.grid{grid-template-columns:1fr}}
 .an{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#fff}
-.an[hidden]{display:none}
 .an:target{box-shadow:0 0 0 3px var(--link)}
-.thumb{position:relative;display:block;width:100%;aspect-ratio:16/10;padding:0;border:0;cursor:zoom-in;
+.thumb{position:relative;display:block;aspect-ratio:16/10;cursor:zoom-in;
   background:linear-gradient(135deg,rgb(43 75 216/.08),rgb(63 184 107/.08),rgb(226 69 43/.08)),var(--alt)}
 .thumb img{width:100%;height:100%;object-fit:contain;background:#fff}
-.nimg{position:absolute;right:10px;bottom:10px;padding:2px 10px;border-radius:999px;background:rgb(20 23 28/.78);color:#fff;font-size:13px;font-weight:600}
+.strip{display:flex;gap:6px;padding:8px 10px;border-top:1px solid var(--line);background:var(--alt);overflow-x:auto}
+.strip a{flex:none;display:block;width:64px;height:48px;border:1px solid var(--line);border-radius:6px;overflow:hidden;background:#fff}
+.strip a:hover{border-color:var(--link)}
+.strip img{width:100%;height:100%;object-fit:cover}
 .anb{padding:20px 22px 22px;display:flex;flex-direction:column;flex:1}
 .tool{font-size:14px;font-weight:600;color:var(--link);margin-bottom:6px}
 .tool span{color:var(--mute);font-weight:400}
@@ -122,14 +130,3 @@ ol .pub.me::before{background:var(--legend);color:#fff}
 .fname{font-size:19px;font-weight:800;margin-bottom:2px}
 .contact{display:flex;flex-direction:column}
 .links{display:flex;flex-wrap:wrap;gap:6px 16px;font-weight:600}
-
-/* lightbox */
-dialog#lb{border:0;padding:20px 64px;border-radius:14px;max-width:min(1100px,96vw);background:#fff}
-dialog#lb::backdrop{background:rgb(0 0 0/.8)}
-dialog#lb img{max-height:78vh;margin:auto}
-dialog#lb p{margin:10px 0 0;text-align:center;color:var(--mute)}
-.lbx{position:absolute;width:44px;height:44px;border:0;border-radius:50%;background:var(--alt);color:var(--ink);font-size:28px;line-height:1;cursor:pointer}
-.close{top:10px;right:10px}
-.prev{left:10px;top:50%;translate:0 -50%}
-.next{right:10px;top:50%;translate:0 -50%}
-@media(max-width:600px){dialog#lb{padding:56px 12px 16px}.prev,.next{top:10px;translate:none}.prev{left:10px}.next{left:60px;right:auto}}
