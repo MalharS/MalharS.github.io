@@ -14,6 +14,17 @@ PROFILES = [
     ("GrabCAD", "https://grabcad.com/malhar.sonaniskar-3"),
 ]
 
+# Landing page text (same as the Wix site)
+TITLE = "Mechanical Design Engineer,"
+EMPLOYERS = [("Vera C. Rubin Observatory", "https://rubinobservatory.org/"), ("NOIRLab", "https://noirlab.edu/public/")]
+BIO = [
+    "A mechanical engineer specializing in finite element analysis (FEA) and thermal engineering. "
+    "This expertise is paired with a deep enthusiasm for Astronomy and Space Science, especially in "
+    "exploring engineering innovations within these fields.",
+    "Currently working at NOIRLab in Tucson, AZ, with the Vera C. Rubin Observatory, funded under the "
+    "National Science Foundation and U.S. Department of Energy - Office of Science.",
+]
+
 PHOTO = ("3c86d0_b58870f2f867456fb87f7b7678e2c4eb", "jpeg", "Malhar Sonaniskar")
 
 PUBLICATIONS = [
@@ -73,12 +84,15 @@ CAD = [
 ]
 
 VOLUNTEER = [
-    ("Jyotirvidya Parisanstha, Pune", "Amateur astronomer", "https://jvppune.in/", [
-        "Public astronomy outreach: star parties, annual exhibitions and public lectures",
-        "Observations of eclipses, occultations, variable stars and deep-sky objects",
-    ], ("Featured in the Times of India",
-        "https://timesofindia.indiatimes.com/life-style/spotlight/for-these-youngsters-its-all-about-breaking-myths-around-astronomy/articleshow/68059262.cms")),
-    ("Society of Automotive Engineers", "Student committee member, collegiate chapter", None, [
-        "Planned and organized industrial visits and technical competitions",
-    ], None),
+    dict(org="Jyotirvidya Parisanstha, Pune", role="Amateur Astronomer", url="https://jvppune.in/",
+         points=["Astronomy public outreach activities such as star parties, organizing annual exhibitions, "
+                 "and delivering public lectures",
+                 "Observations of eclipses, occultations, variable stars and deep-sky objects"],
+         links=[("Media coverage", "https://timesofindia.indiatimes.com/life-style/spotlight/"
+                 "for-these-youngsters-its-all-about-breaking-myths-around-astronomy/articleshow/68059262.cms"),
+                ("About Jyotirvidya Parisanstha", "https://jvppune.in/")],
+         img=("3c86d0_f2c95b8bb0be4fe998af3b6ccf3daa8d", "png", "Jyotirvidya Parisanstha outreach")),
+    dict(org="Society of Automotive Engineers", role="Student Committee Member, Collegiate Chapter", url=None,
+         points=["Planning and organizing industrial visits and technical competitions"],
+         links=[], img=None),
 ]

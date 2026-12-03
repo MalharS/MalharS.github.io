@@ -9,12 +9,12 @@ import pathlib
 import shutil
 
 from analyses import ANALYSES, CATS
-from content import EMAIL, PHONE, PROFILES, PHOTO, PUBLICATIONS, WRITING, CAD, VOLUNTEER
+from content import EMAIL, PHONE, PROFILES, PHOTO, PUBLICATIONS, WRITING, CAD, VOLUNTEER, TITLE, EMPLOYERS, BIO
 
 ROOT = pathlib.Path(__file__).parent
 OUT = ROOT / "_site"
 SITE_URL = "https://malhars.github.io"
-NAV = [("index", "About"), ("analysis", "Analysis"), ("cad", "CAD"), ("publications", "Publications")]
+NAV = [("index", "About"), ("analysis", "Analysis"), ("cad", "CAD"), ("publications", "Publications"), ("volunteer", "Volunteer")]
 CATNAME = dict(CATS)
 e = html.escape
 
@@ -132,56 +132,40 @@ def count(cat):
 
 # ---------------------------------------------------------------- pages
 def home():
-    featured = [a for a in ANALYSES if a.get("result")][:3]
-    tiles = "".join(f'<a class="tile" href="{link("analysis")}#{a["id"]}"><strong>{e(a["result"][0])}</strong>'
-                    f'<span>{e(a["result"][1])}</span><em>{e(a["title"])} →</em></a>' for a in featured)
-    discs = "".join(f'<a class="disc" href="{link("analysis")}#{c}"><span>{e(n)}</span><b>{count(c)}</b></a>' for c, n in CATS)
-    authors, title, venue, doi, _ = PUBLICATIONS[0]
-    outreach = ""
-    for org, role, url, points, press in VOLUNTEER:
-        name = ext_link(url, org) if url else e(org)
-        items = "".join(f"<li>{e(p)}</li>" for p in points)
-        news = f"<p>{ext_link(press[1], press[0] + ' ↗')}</p>" if press else ""
-        outreach += f'<div><h3>{name}</h3><p class="mute">{e(role)}</p><ul>{items}</ul>{news}</div>'
+    """Landing page: same information and layout as the Wix site (text left, photo right)."""
+    employers = " | ".join(ext_link(url, name) for name, url in EMPLOYERS)
+    bio = "".join(f"<p>{e(p)}</p>" for p in BIO)
     body = f"""<section class="hero wrap">
   <div class="htext">
-    <p class="kicker">Mechanical Design Engineer · FEA &amp; thermal</p>
     <h1>Malhar Sonaniskar</h1>
-    <p class="lede">Structural and thermal engineering for large telescope optics at the
-    {ext_link("https://rubinobservatory.org/", "Vera C. Rubin Observatory")},
-    {ext_link("https://noirlab.edu/public/", "NSF NOIRLab")}, Tucson. Focus: the M1M3 active mirror system.</p>
-    <div class="cta"><a class="btn" href="{link('analysis')}">See analysis work</a><a class="btn ghost" href="mailto:{EMAIL}">Email me</a></div>
+    <p class="role"><strong>{e(TITLE)}</strong><br>{employers}</p>
+    <div class="bio">{bio}</div>
+    <div class="cta"><a class="btn" href="mailto:{EMAIL}">Email me</a><a class="btn ghost" href="{link('analysis')}">See my work</a></div>
   </div>
   <img class="photo" src="{img_path(PHOTO)}" alt="Malhar Sonaniskar">
-</section>
-
-<section class="band alt">
-  <div class="wrap">
-    <h2 class="sec">Selected results</h2>
-    <div class="tiles">{tiles}</div>
-    <div class="discs">{discs}<a class="disc" href="{link('cad')}"><span>CAD models</span><b>{len(CAD)}</b></a></div>
-  </div>
-</section>
-
-<section class="band"><div class="wrap two">
-  <div>
-    <h2 class="sec">Latest paper</h2>
-    <p class="ptitle">{ext_link(doi, title)}</p>
-    <p class="mute">{e(authors)} · {e(venue)}</p>
-    <p><a href="{link('publications')}">All {len(PUBLICATIONS)} SPIE papers and writing samples →</a></p>
-  </div>
-  <div class="facts">
-    <div><h3>Education</h3><p>MS Mechanical Engineering, Arizona State University<br>BE, Savitribai Phule Pune University</p></div>
-    <div><h3>Tools</h3><p>NASTRAN/Femap · Ansys Mechanical &amp; Fluent · COMSOL · Abaqus · Thermal Desktop · SolidWorks · Creo · Python · MATLAB</p></div>
-  </div>
-</div></section>
-
-<section class="band alt"><div class="wrap">
-  <h2 class="sec">Outreach</h2>
-  <div class="vol">{outreach}</div>
-</div></section>"""
+</section>"""
     return page("index", "About", "Malhar Sonaniskar, Mechanical Design Engineer at Vera C. Rubin Observatory / "
                 "NSF NOIRLab: FEA, thermal engineering and large telescope optics.", body)
+
+
+def volunteer():
+    entries = ""
+    for v in VOLUNTEER:
+        name = ext_link(v["url"], v["org"]) if v["url"] else e(v["org"])
+        points = "".join(f"<li>{e(p)}</li>" for p in v["points"])
+        links = "".join(f"<li>{ext_link(url, text + ' ↗')}</li>" for text, url in v["links"])
+        links = f'<ul class="vlinks">{links}</ul>' if links else ""
+        pic = f'<div class="vimg">{figure([v["img"]])}</div>' if v["img"] else ""
+        entries += f"""<article class="vol{' noimg' if not v['img'] else ''}">
+  <div><h2>{name}</h2><p class="tool">{e(v['role'])}</p><ul class="pts">{points}</ul>{links}</div>
+  {pic}
+</article>"""
+    body = f"""<section class="band head"><div class="wrap">
+  <h1>Volunteer work</h1>
+  <p class="lede">Astronomy outreach and student leadership.</p>
+</div></section>
+<section class="band"><div class="wrap">{entries}</div></section>"""
+    return page("volunteer", "Volunteer work", "Astronomy outreach and volunteer work by Malhar Sonaniskar.", body)
 
 
 def analysis():
@@ -240,7 +224,8 @@ def main():
     if OUT.exists():
         shutil.rmtree(OUT)
     OUT.mkdir()
-    pages = {"index": home, "analysis": analysis, "cad": cad, "publications": publications, "404": not_found}
+    pages = {"index": home, "analysis": analysis, "cad": cad, "publications": publications,
+             "volunteer": volunteer, "404": not_found}
     for name, make in pages.items():
         (OUT / f"{name}.html").write_text(make(), encoding="utf-8")
     for f in ["style.css", "favicon.svg"]:

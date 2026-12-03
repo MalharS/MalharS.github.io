@@ -6,7 +6,7 @@ import pathlib
 import urllib.request
 
 from analyses import ANALYSES
-from content import PHOTO, CAD, WRITING
+from content import PHOTO, CAD, WRITING, VOLUNTEER
 
 ROOT = pathlib.Path(__file__).parent
 WIX = "https://static.wixstatic.com/media/"
@@ -18,7 +18,7 @@ def wix_url(media_id, ext):
 
 
 assets = {f"images/{PHOTO[0]}.{PHOTO[1]}": wix_url(PHOTO[0], PHOTO[1])}
-for img in [i for a in ANALYSES for i in a["imgs"]] + CAD:
+for img in [i for a in ANALYSES for i in a["imgs"]] + CAD + [v["img"] for v in VOLUNTEER if v["img"]]:
     assets[f"images/{img[0]}.{img[1]}"] = wix_url(img[0], img[1])
 for _, _, _, path, url in WRITING:
     assets[path] = url
