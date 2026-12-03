@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Analysis · Malhar Sonaniskar</title>
+<meta name="description" content="Structural FEA, heat transfer and CFD projects in ANSYS, COMSOL, Abaqus and Thermal Desktop by Malhar Sonaniskar.">
+<link rel="canonical" href="https://malhars.github.io/analysis">
+<meta property="og:title" content="Analysis · Malhar Sonaniskar">
+<meta property="og:description" content="Structural FEA, heat transfer and CFD projects in ANSYS, COMSOL, Abaqus and Thermal Desktop by Malhar Sonaniskar.">
+<meta property="og:type" content="website">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="index.html">Malhar Sonaniskar</a>
+  <nav class="nav" aria-label="Main"><a href="index.html">About</a><a href="analysis.html" aria-current=page>Analysis</a><a href="cad.html">CAD</a><a href="publications.html">Publications</a></nav>
+</header>
+<div class="legend" aria-hidden="true"></div>
+<main>
+<section class="band head"><div class="wrap">
+  <h1>Analysis</h1>
+  <p class="lede">Structural, thermal and CFD simulations: each with the problem, the setup and what it showed. Click an image to see all results.</p>
+</div></section>
+<div class="filters"><div class="wrap scroll" role="group" aria-label="Filter by discipline"><button class="chip" data-f="all" aria-pressed="true">All <b>18</b></button><button class="chip" data-f="structural" aria-pressed="false">Structural <b>6</b></button><button class="chip" data-f="thermal" aria-pressed="false">Heat transfer <b>10</b></button><button class="chip" data-f="fluids" aria-pressed="false">CFD &amp; multiphase <b>7</b></button></div></div>
+<section class="band"><div class="wrap grid"><article class="an" id="plexiglass" data-cats="structural">
+  <button class="thumb" data-imgs="[[&quot;images/3c86d0_0a7d6150d4a44861844a819f204d52bb.png&quot;, &quot;von Mises stress&quot;], [&quot;images/3c86d0_12d092afc3124b9fa167676845af2534.png&quot;, &quot;YY strain&quot;]]" aria-label="View images: Plexiglass failure analysis"><img src="images/3c86d0_0a7d6150d4a44861844a819f204d52bb.png" alt="von Mises stress" loading="lazy" onerror="this.remove()"><span class="nimg">1 / 2</span></button>
+  <div class="anb">
+    <p class="tool">ANSYS Mechanical <span>· Structural</span></p>
+    <h3>Plexiglass failure analysis</h3>
+    <p class="prob">Predict failure load and stress of a plexiglass part while reducing material.</p>
+    <div class="res"><strong>2250 N</strong><span>predicted failure (75 MPa) vs 2253 N in lab test</span></div>
+    <dl class="specs"><div><dt>Outputs</dt><dd>von Mises stress, YY strain</dd></div></dl>
+    
+  </div>
+</article><article class="an" id="telescope" data-cats="structural">
+  <button class="thumb" data-imgs="[[&quot;images/3c86d0_bee7a289983845c6b61ca2e864c67ce6.jpg&quot;, &quot;Telescope model&quot;], [&quot;images/3c86d0_e027b5ae7c2f4753adf0bfdd851e25bf.gif&quot;, &quot;Gravity deformation&quot;]]" aria-label="View images: Large telescope under self-weight"><img src="images/3c86d0_bee7a289983845c6b61ca2e864c67ce6.jpg" alt="Telescope model" loading="lazy" onerror="this.remove()"><span class="nimg">1 / 2</span></button>
+  <div class="anb">
+    <p class="tool">ANSYS Mechanical <span>· Structural</span></p>
+    <h3>Large telescope under self-weight</h3>
+    <p class="prob">Deformation and equivalent stress of a large telescope structure under gravity.</p>
+    
+    <dl class="specs"><div><dt>Analysis</dt><dd>Linear static</dd></div><div><dt>Model</dt><dd>Beams as line bodies to cut solve time</dd></div><div><dt>Context</dt><dd>ANSYS Innovation Course</dd></div></dl>
+    
+  </div>
+</article><article class="an" id="pressure-vessel" data-cats="structural">
+  <button class="thumb" data-imgs="[[&quot;images/3c86d0_0452ec90948147cb821ad91a5cab1dfe.gif&quot;, &quot;Gasket contact gap&quot;], [&quot;images/3c86d0_57197ba9a16c4a5daa6f97d7e396fbbf.gif&quot;, &quot;Bolt diameter study&quot;]]" aria-label="View images: Pressure vessel gasket leak"><img src="images/3c86d0_0452ec90948147cb821ad91a5cab1dfe.gif" alt="Gasket contact gap" loading="lazy" onerror="this.remove()"><span class="nimg">1 / 2</span></button>
+  <div class="anb">
+    <p class="tool">ANSYS Mechanical <span>· Structural</span></p>
+    <h3>Pressure vessel gasket leak</h3>
+    <p class="prob">Select a bolt diameter that keeps a pre-loaded gasket joint from leaking.</p>
+    
+    <dl class="specs"><div><dt>Analysis</dt><dd>Nonlinear steady-state, contact gaps</dd></div><div><dt>Loads</dt><dd>Bolt pretension</dd></div><div><dt>Study</dt><dd>Parametric on bolt diameter</dd></div><div><dt>Context</dt><dd>ANSYS Innovation Course</dd></div></dl>
+    
+  </div>
+</article><article class="an" id="wind-load" data-cats="structural fluids">
+  <button class="thumb" data-imgs="[[&quot;images/3c86d0_335d1f121a464fc9bbdadd1b3b381a07.gif&quot;, &quot;Wind load&quot;], [&quot;images/3c86d0_cddbf16f1b164e248c6e9fc182e41c8b.jpg&quot;, &quot;Velocity field&quot;], [&quot;images/3c86d0_38fd2b87b72346d888e2c72b8c1274b3f000.jpg&quot;, &quot;Structure&quot;]]" aria-label="View images: Structural wind load"><img src="images/3c86d0_335d1f121a464fc9bbdadd1b3b381a07.gif" alt="Wind load" loading="lazy" onerror="this.remove()"><span class="nimg">1 / 3</span></button>
+  <div class="anb">
+    <p class="tool">ANSYS <span>· Structural · CFD &amp; multiphase</span></p>
+    <h3>Structural wind load</h3>
+    <p class="prob">Wind loading on a structure and pull-out force on its anchor bolts.</p>
+    
+    <dl class="specs"><div><dt>Analysis</dt><dd>Linear steady-state, fluid–structure interaction</dd></div><div><dt>Validation</dt><dd>CFD checked against ASCE hand calculations</dd></div></dl>
+    
+  </div>
+</article><article class="an" id="joule-rod" data-cats="structural thermal">
+  <button class="thumb" data-imgs="[[&quot;images/3c86d0_5afbe7dfefec4388824382a2fc1bb4cf.jpg&quot;, &quot;Rod temperature&quot;], [&quot;images/3c86d0_24a13452e8cd44398ed235a07b422251.jpg&quot;, &quot;Results&quot;], [&quot;images/3c86d0_8209a46cda2f496a906b89212252fad4.jpg&quot;, &quot;Results&quot;], [&quot;images/3c86d0_c418a775f4c2426f838c47478b0c3d66.jpg&quot;, &quot;Comparison&quot;], [&quot;images/3c86d0_7bb83e13259e4d01881f7b5a8bda92ae.jpg&quot;, &quot;Comparison&quot;]]" aria-label="View images: Current-carrying tapered rod"><img src="images/3c86d0_5afbe7dfefec4388824382a2fc1bb4cf.jpg" alt="Rod temperature" loading="lazy" onerror="this.remove()"><span class="nimg">1 / 5</span></button>
+  <div class="anb">
+    <p class="tool">Abaqus · MATLAB FEM <span>· Structural · Heat transfer</span></p>
+    <h3>Current-carrying tapered rod</h3>
+    <p class="prob">Temperature, tensile stress and displacement in a 25 mm tapered aluminum rod carrying 400 A.</p>
+    
+    <dl class="specs"><div><dt>Analysis</dt><dd>Coupled temperature–displacement, steady-state</dd></div><div><dt>BCs</dt><dd>Both ends fixed at 20 °C; ρ = 2.65×10⁻⁸ Ω·m</dd></div><div><dt>Verification</dt><dd>Analytical vs MATLAB vs Abaqus</dd></div><div><dt>Elements</dt><dd>2- and 4-node, linear and quadratic</dd></div></dl>
+    
+  </div>
+</article><article class="an" id="intel-atom" data-cats="thermal">
+  <button class="thumb" data-imgs="[[&quot;images/3c86d0_f47d83e0de904d0ab2c6f35243b0e534.jpg&quot;, &quot;Copper heat sink&quot;], [&quot;images/3c86d0_0865204734b44b4792a14a324524b6b4.jpg&quot;, &quot;Temperature distribution&quot;]]" aria-label="View images: Heat sink for an Intel Atom chip"><img src="images/3c86d0_f47d83e0de904d0ab2c6f35243b0e534.jpg" alt="Copper heat sink" loading="lazy" onerror="this.remove()"><span class="nimg">1 / 2</span></button>
+  <div class="anb">
+    <p class="tool">ANSYS <span>· Heat transfer</span></p>
+    <h3>Heat sink for an Intel Atom chip</h3>
+    <p class="prob">Keep a 6.5 W chip within its −35 to 80 °C operating range.</p>
+    <div class="res"><strong>84 → 24 °C</strong><span>peak temperature without vs with heat sink</span></div>
+    <dl class="specs"><div><dt>Analysis</dt><dd>3D steady-state thermal</dd></div><div><dt>Model</dt><dd>Copper heat sink on aluminum chip</dd></div><div><dt>Ambient</dt><dd>22 °C</dd></div></dl>
+    
+  </div>
+</article><article class="an" id="cht" data-cats="thermal fluids">
+  <button class="thumb" data-imgs="[[&quot;images/3c86d0_0168b910087a45ad937dad9ddba4b4d7.png&quot;, &quot;Electronics cooling model&quot;]]" aria-label="View images: Conjugate heat transfer: electronics cooling"><img src="images/3c86d0_0168b910087a45ad937dad9ddba4b4d7.png" alt="Electronics cooling model" loading="lazy" onerror="this.remove()"></button>
+  <div class="anb">
+    <p class="tool">ANSYS Fluent <span>· Heat transfer · CFD &amp; multiphase</span></p>
+    <h3>Conjugate heat transfer: electronics cooling</h3>
+    <p class="prob">Fluid–solid heat transfer from electronics to a liquid coolant.</p>
+    <div class="res"><strong>33% vs 25%</strong><span>heat-sink share of heat transfer, Boussinesq vs constant density</span></div>
+    <dl class="specs"><div><dt>Inlet</dt><dd>0.01–0.08 m/s at 60 °C</dd></div><div><dt>Density models</dt><dd>Boussinesq vs constant</dd></div><div><dt>Coolants</dt><dd>FC3283 vs mineral oil</dd></div></dl>
+    <p class="note">Buoyancy shifts outlet temperature by about 25 °C; FC3283 dissipates heat better than mineral oil.</p>
+  </div>
+</article><article class="an" id="smartwatch" data-cats="thermal">
+  <button class="thumb" data-imgs="[[&quot;images/3c86d0_7789c8d5489446cf92b55f6440e49e89.jpg&quot;, &quot;Smartwatch model&quot;]]" aria-label="View images: Anisotropic heat spreader for a smartwatch"><img src="images/3c86d0_7789c8d5489446cf92b55f6440e49e89.jpg" alt="Smartwatch model" loading="lazy" onerror="this.remove()"></button>
+  <div class="anb">
+    <p class="tool">COMSOL <span>· Heat transfer</span></p>
+    <h3>Anisotropic heat spreader for a smartwatch</h3>
+    <p class="prob">Spread chip heat through a flexible carbon-based silicone band.</p>
+    <div class="res"><strong>−6 °C</strong><span>peak watch temperature at 1.25 W</span></div>
+    <dl class="specs"><div><dt>Conductivity</dt><dd>700 W/m·K in-plane, 4 W/m·K through thickness</dd></div><div><dt>Sweep</dt><dd>Heat input 0.1–1.25 W</dd></div><div><dt>Model</dt><dd>Aluminum watch on a skin-and-fat hand</dd></div></dl>
+    
+  </div>
+</article><article class="an" id="cubesat" data-cats="thermal">
+  <button class="thumb" data-imgs="[[&quot;images/3c86d0_e86383edeff54d0da5805d9636e5cfa7.png&quot;, &quot;CubeSat model&quot;], [&quot;images/3c86d0_91c995733f5a408aaa101744e6d79c9b.jpg&quot;, &quot;Orbit temperature results&quot;]]" aria-label="View images: 3U CubeSat in low Earth orbit"><img src="images/3c86d0_e86383edeff54d0da5805d9636e5cfa7.png" alt="CubeSat model" loading="lazy" onerror="this.remove()"><span class="nimg">1 / 2</span></button>
+  <div class="anb">
+    <p class="tool">C&amp;R Thermal Desktop <span>· Heat transfer</span></p>
+    <h3>3U CubeSat in low Earth orbit</h3>
+    <p class="prob">Thermal management of 25 W on-board electronics through an orbit.</p>
+    
+    <dl class="specs"><div><dt>Orbit</dt><dd>414–421 km, 51.6° inclination</dd></div><div><dt>Period</dt><dd>5575 s (~92 min)</dd></div></dl>
+    <p class="note"><a href="https://interplanetary.asu.edu/roamer/" target="_blank" rel="noopener">ROAMER mission ↗</a></p>
+  </div>
+</article><article class="an" id="pcb" data-cats="thermal">
+  <button class="thumb" data-imgs="[[&quot;images/3c86d0_1832d457a67545b6bee7547790114e4d.jpg&quot;, &quot;PCB model&quot;], [&quot;images/3c86d0_fde8a607953b4f7ea550c9072417a6d1.jpg&quot;, &quot;PCB temperature field&quot;]]" aria-label="View images: PCB thermal analysis"><img src="images/3c86d0_1832d457a67545b6bee7547790114e4d.jpg" alt="PCB model" loading="lazy" onerror="this.remove()"><span class="nimg">1 / 2</span></button>
+  <div class="anb">
+    <p class="tool">ANSYS <span>· Heat transfer</span></p>
+    <h3>PCB thermal analysis</h3>
+    <p class="prob">Temperatures on an FR-4 board with a heat-sunk chip and three 1 W components.</p>
+    
+    <dl class="specs"><div><dt>Analysis</dt><dd>3D steady-state thermal</dd></div><div><dt>Ambient</dt><dd>22 °C</dd></div></dl>
+    
+  </div>
+</article><article class="an" id="nuclear" data-cats="thermal">
+  <button class="thumb" data-imgs="[[&quot;images/3c86d0_8b3e52972e7c4a7ca2cc5aab154c3145.jpg&quot;, &quot;Temperature field&quot;], [&quot;images/3c86d0_25e345fd4bf54955bc00e06223e8238a.jpg&quot;, &quot;Heat flux&quot;]]" aria-label="View images: Nuclear rod housing: heat flux"><img src="images/3c86d0_8b3e52972e7c4a7ca2cc5aab154c3145.jpg" alt="Temperature field" loading="lazy" onerror="this.remove()"><span class="nimg">1 / 2</span></button>
+  <div class="anb">
+    <p class="tool">Abaqus · MATLAB FEM <span>· Heat transfer</span></p>
+    <h3>Nuclear rod housing: heat flux</h3>
+    <p class="prob">Temperature and heat flux in a 1000 mm ceramic block holding five 70 mm nuclear rods.</p>
+    
+    <dl class="specs"><div><dt>Loads</dt><dd>20 kW/m² decay heat flux; h = 10 W/m²·K outside</dd></div><div><dt>Material</dt><dd>k = 17 W/m·K</dd></div><div><dt>Mesh study</dt><dd>3- and 6-node triangles, 4-node quads; 2–80 mm</dd></div><div><dt>Verification</dt><dd>MATLAB program vs Abaqus</dd></div></dl>
+    
+  </div>
+</article><article class="an" id="tooth" data-cats="thermal structural">
+  <button class="thumb" data-imgs="[[&quot;images/3c86d0_67e5328417934d84af6cb7ebeaf99755.gif&quot;, &quot;Tooth temperature&quot;], [&quot;images/3c86d0_04c04e2f7a22484288e0eee292abe659.gif&quot;, &quot;Tooth thermal stress&quot;]]" aria-label="View images: Thermal stresses in a tooth"><img src="images/3c86d0_67e5328417934d84af6cb7ebeaf99755.gif" alt="Tooth temperature" loading="lazy" onerror="this.remove()"><span class="nimg">1 / 2</span></button>
+  <div class="anb">
+    <p class="tool">COMSOL <span>· Heat transfer · Structural</span></p>
+    <h3>Thermal stresses in a tooth</h3>
+    <p class="prob">Stress in a pre-molar after 1 s of exposure to 60 °C water.</p>
+    
+    <dl class="specs"><div><dt>Analysis</dt><dd>Transient, 0–100 s</dd></div><div><dt>Model</dt><dd>Enamel, dentine and pulp</dd></div><div><dt>Study</dt><dd>Parametric on pulse time and temperature</dd></div></dl>
+    
+  </div>
+</article><article class="an" id="welding" data-cats="thermal">
+  <button class="thumb" data-imgs="[[&quot;images/3c86d0_ff48b6c14fca465a9675e07d6766a7f9.gif&quot;, &quot;Weld temperature&quot;]]" aria-label="View images: Tungsten arc welding"><img src="images/3c86d0_ff48b6c14fca465a9675e07d6766a7f9.gif" alt="Weld temperature" loading="lazy" onerror="this.remove()"></button>
+  <div class="anb">
+    <p class="tool">COMSOL <span>· Heat transfer</span></p>
+    <h3>Tungsten arc welding</h3>
+    <p class="prob">Surface temperature under a moving welding heat source.</p>
+    
+    <dl class="specs"><div><dt>Analysis</dt><dd>Transient, 0–50 s at 0.1 s</dd></div><div><dt>Sweep</dt><dd>Heat input 50–650 J/mm</dd></div></dl>
+    
+  </div>
+</article><article class="an" id="viscous" data-cats="thermal fluids">
+  <button class="thumb" data-imgs="[[&quot;images/3c86d0_d4dc559db7e947928d10b1d52c07314b.jpg&quot;, &quot;Helical coil results&quot;]]" aria-label="View images: Viscous heating in a helical coil"><img src="images/3c86d0_d4dc559db7e947928d10b1d52c07314b.jpg" alt="Helical coil results" loading="lazy" onerror="this.remove()"></button>
+  <div class="anb">
+    <p class="tool">ANSYS Fluent <span>· Heat transfer · CFD &amp; multiphase</span></p>
+    <h3>Viscous heating in a helical coil</h3>
+    <p class="prob">Temperature rise from viscous heating in a helical coil.</p>
+    <div class="res"><strong>Linear</strong><span>temperature rise with velocity (water case)</span></div>
+    <dl class="specs"><div><dt>Cases</dt><dd>Engine oil at 1, 2, 4 m/s; water at 0.008–0.064 m/s with 700 W/m²</dd></div><div><dt>Flow</dt><dd>Laminar</dd></div><div><dt>Geometry</dt><dd>SolidWorks</dd></div></dl>
+    
+  </div>
+</article><article class="an" id="three-phase" data-cats="fluids">
+  <button class="thumb" data-imgs="[[&quot;images/3c86d0_7abe92df361d4a00ad09df590aedc3d2.gif&quot;, &quot;Droplet animation&quot;], [&quot;images/3c86d0_6897958a62a14845a65cc7f2d24c70bf.jpg&quot;, &quot;Phase field&quot;]]" aria-label="View images: Three-phase droplet impact"><img src="images/3c86d0_7abe92df361d4a00ad09df590aedc3d2.gif" alt="Droplet animation" loading="lazy" onerror="this.remove()"><span class="nimg">1 / 2</span></button>
+  <div class="anb">
+    <p class="tool">ANSYS Fluent <span>· CFD &amp; multiphase</span></p>
+    <h3>Three-phase droplet impact</h3>
+    <p class="prob">A water droplet falling through air into liquid diesel.</p>
+    
+    <dl class="specs"><div><dt>Model</dt><dd>VOF, laminar</dd></div><div><dt>Time</dt><dd>0.7 s, Δt 0.001 s</dd></div><div><dt>Domain</dt><dd>25 × 25 cm</dd></div></dl>
+    
+  </div>
+</article><article class="an" id="glycerine" data-cats="fluids">
+  <button class="thumb" data-imgs="[[&quot;images/3c86d0_4975f4ba88b9481a9965b57741dfc4d5.gif&quot;, &quot;Glycerine droplet&quot;], [&quot;images/3c86d0_3c5a0a8032aa437dbc4ea5e7590a9394.jpg&quot;, &quot;Droplet setup&quot;]]" aria-label="View images: Glycerine droplet on an incline (3D)"><img src="images/3c86d0_4975f4ba88b9481a9965b57741dfc4d5.gif" alt="Glycerine droplet" loading="lazy" onerror="this.remove()"><span class="nimg">1 / 2</span></button>
+  <div class="anb">
+    <p class="tool">ANSYS Fluent <span>· CFD &amp; multiphase</span></p>
+    <h3>Glycerine droplet on an incline (3D)</h3>
+    <p class="prob">A 0.02 m glycerine droplet flowing down a 30° incline under gravity.</p>
+    
+    <dl class="specs"><div><dt>Model</dt><dd>VOF, laminar</dd></div><div><dt>Time</dt><dd>0.2 s, Δt 0.0005 s</dd></div><div><dt>Domain</dt><dd>0.18 × 0.08 × 0.04 m</dd></div></dl>
+    
+  </div>
+</article><article class="an" id="methane" data-cats="fluids">
+  <button class="thumb" data-imgs="[[&quot;images/3c86d0_56a2dc2051034e6f874b223bc9e54269.gif&quot;, &quot;Methane dispersion&quot;], [&quot;images/3c86d0_a76c42e7008146be881437250c817a0d.jpg&quot;, &quot;Domain setup&quot;]]" aria-label="View images: Methane leak from a pressurized chamber"><img src="images/3c86d0_56a2dc2051034e6f874b223bc9e54269.gif" alt="Methane dispersion" loading="lazy" onerror="this.remove()"><span class="nimg">1 / 2</span></button>
+  <div class="anb">
+    <p class="tool">ANSYS Fluent <span>· CFD &amp; multiphase</span></p>
+    <h3>Methane leak from a pressurized chamber</h3>
+    <p class="prob">Methane dispersion from a leaking chamber, with and without wind.</p>
+    
+    <dl class="specs"><div><dt>Model</dt><dd>VOF, k-ω</dd></div><div><dt>Time</dt><dd>6 s, Δt 0.01 s</dd></div><div><dt>Domain</dt><dd>60 × 35 m (2D)</dd></div><div><dt>BCs</dt><dd>Inlet 50 Pa gauge, outlet 0 Pa; added wind-profile case</dd></div></dl>
+    
+  </div>
+</article><article class="an" id="compressible" data-cats="fluids">
+  <button class="thumb" data-imgs="[[&quot;images/3c86d0_502c21a9c3cf44499a215a52a32ffc41.jpg&quot;, &quot;Z-velocity&quot;]]" aria-label="View images: Compressible flow between pressure cylinders"><img src="images/3c86d0_502c21a9c3cf44499a215a52a32ffc41.jpg" alt="Z-velocity" loading="lazy" onerror="this.remove()"></button>
+  <div class="anb">
+    <p class="tool">ANSYS Fluent <span>· CFD &amp; multiphase</span></p>
+    <h3>Compressible flow between pressure cylinders</h3>
+    <p class="prob">Transient air flow between interconnected pressure cylinders.</p>
+    
+    <dl class="specs"><div><dt>Solver</dt><dd>Density-based, k-ω, ideal gas</dd></div><div><dt>Time</dt><dd>0.05 s, Δt 0.0005 s</dd></div><div><dt>Geometry</dt><dd>SolidWorks, 3D</dd></div></dl>
+    
+  </div>
+</article></div></section>
+</main>
+<footer class="foot">
+  <div class="wrap fgrid">
+    <div><p class="fname">Malhar Sonaniskar</p><p class="mute">Mechanical Design Engineer · Tucson, Arizona</p></div>
+    <div class="contact"><a href="mailto:malhar.sonaniskar@noirlab.edu">malhar.sonaniskar@noirlab.edu</a><span class="mute">520-318-8402</span></div>
+    <div class="links"><a href="https://www.linkedin.com/in/malhar-sonaniskar/" rel="me noopener" target="_blank">LinkedIn</a><a href="https://orcid.org/0000-0002-4573-3027" rel="me noopener" target="_blank">ORCID</a><a href="https://github.com/MalharS?tab=repositories" rel="me noopener" target="_blank">GitHub</a><a href="https://grabcad.com/malhar.sonaniskar-3" rel="me noopener" target="_blank">GrabCAD</a></div>
+  </div>
+</footer>
+<dialog id="lb" aria-label="Image viewer">
+  <button class="lbx close" aria-label="Close">×</button>
+  <button class="lbx prev" aria-label="Previous image">‹</button>
+  <button class="lbx next" aria-label="Next image">›</button>
+  <img alt=""><p></p>
+</dialog>
+<script src="site.js" defer></script>
+</body>
+</html>
